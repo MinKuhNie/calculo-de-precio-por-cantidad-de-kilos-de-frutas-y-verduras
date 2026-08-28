@@ -1,0 +1,57 @@
+import time
+from datetime import datetime
+
+precios = {
+
+       "tomate":(1, 1850),
+       "palta":(1,4890),
+       "papas":(2, 2850),
+       "platanos":(0.5, 925)
+}
+
+
+
+def calculo(productos_cliente,canti_kilo):
+
+  kilos,precio = precios[productos_clientes]
+
+  precios_kilo = precio/kilos
+
+  total = precios_kilo *canti_kilo
+
+  return total
+
+
+
+
+while True:
+    
+    productos_clientes = input("que producto quiere: ").lower()
+    time.sleep(1)
+  
+   if productos_clientes in precios :
+
+     fecha = datetime.now()
+
+      canti_kilo = int(input("cuantos KILOS necesita: "))
+      compra_total = calculo(productos_clientes,canti_kilo)
+      time.sleep(1)
+
+      print("      _____BOLETA DE VENTA_____")
+      print("")
+      print(f" Fecha:{fecha.strftime("%D/%M/%Y")}, Hora: {fecha.strftime("%H:%M:%S")}")
+      print("")
+      print(f"   se compro {productos_clientes}  ")
+      print("")
+      print(f"    el precio es ${compra_total   }")
+      print("")
+      print("  GRACIAS POR SU COMPRA, VUELVA PRONTO")
+      time.sleep(1)
+      break
+  
+    else:
+      print("no existe ese producto")
+      time.sleep(1)
+      print("porfavor intentelo de nuevo")
+      time.sleep(1)
+     
